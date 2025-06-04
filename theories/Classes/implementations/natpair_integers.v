@@ -29,7 +29,7 @@ Arguments neg {N} _.
 
 Section contents.
 Universe UN UNalt.
-Context (N : Type@{UN}) `{Naturals@{UN UN UN UN UN UN UN UNalt} N}.
+Context (N : Type@{UN}) `{Naturals@{UN UN UNalt} N}.
 
 #[export] Instance T_set : IsHSet (T N).
 Proof.
@@ -278,7 +278,7 @@ path_via (naturals_to_semiring N B pa + naturals_to_semiring N B nb + 0);
 path_via (naturals_to_semiring N B pb + naturals_to_semiring N B na + 0);
 [rewrite plus_0_r|
 rewrite <-(plus_negate_r (naturals_to_semiring N B nb));ring_with_nat].
-rewrite <-2!preserves_plus. apply ap,E.
+rewrite <-2! preserves_plus. apply ap,E.
 Qed.
 
 End to_ring.
@@ -296,11 +296,11 @@ End PairT.
 Section contents.
 Universe UN UNalt.
 Context `{Funext} `{Univalence} (N : Type@{UN})
-  `{Naturals@{UN UN UN UN UN UN UN UNalt} N}.
+  `{Naturals@{UN UN UNalt} N}.
 
 (* Add Ring SR : (rings.stdlib_semiring_theory SR). *)
 Instance N_fullpartial : FullPartialOrder Ale Alt
-  := fullpseudo_fullpartial@{UN UN UN UN UN UN UN Ularge}.
+  := fullpseudo_fullpartial@{UN UN UN UN Ularge}.
 
 Definition Z@{} : Type@{UN} := Quotient PairT.equiv@{UN UNalt}.
 
@@ -772,7 +772,7 @@ refine (merely_destruct (strong_binary_extensionality (+)
 Qed.
 
 Instance Z_full_pseudo_srorder@{}
-  : FullPseudoSemiRingOrder Zle Zlt.
+  : FullPseudoSemiRingOrder@{UN UN UN UN UN UN UN} Zle Zlt.
 Proof.
 pose proof Z_ring.
 apply from_full_pseudo_ring_order; try exact _.
@@ -842,7 +842,7 @@ rewrite 2!(naturals_initial (h:=Compose h (cast N Z))).
 trivial.
 Qed.
 
-#[export] Instance Z_integers@{} : Integers Z.
+#[export] Instance Z_integers@{} : Integers@{UN UN UN UN UN UN UN UN UN UN} Z.
 Proof.
 split;try exact _.
 - exact Z_ring.
@@ -970,10 +970,8 @@ red. apply (Z_rect _ Z_abs_def).
 exact Z_abs_respects'.
 Qed.
 
-#[export] Instance Z_abs@{} : IntAbs@{UN UN UN UN UN
-  UN UN UN UN UN
-  UN UN UN UN UN
-  UN UN} Z N
+#[export] Instance Z_abs@{} : IntAbs@{UN UN UN UN UN UN UN UN UN UN UN
+  UN UN UN} Z N
   := Z_abs'.
 
 Abbreviation n_to_z := (naturals_to_semiring N Z).
