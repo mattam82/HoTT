@@ -113,9 +113,9 @@ Section contents.
 Universe U.
 
 (* {U U} because we do forall n : N, {id} n = nat_to_sr N N n *)
-Context `{Funext} `{Univalence} {N : Type@{U} } `{Naturals@{U U U U U U U U} N}.
+Context `{Funext} `{Univalence} {N : Type@{U} } `{Naturals@{U U U} N}.
 
-Lemma from_nat_stmt  (N':Type@{U}) `{Naturals@{U U U U U U U U} N'}
+Lemma from_nat_stmt  (N':Type@{U}) `{Naturals@{U U U} N'}
   : forall (P : SemiRings.Operations -> Type),
   P (SemiRings.BuildOperations N') -> P (SemiRings.BuildOperations N).
 Proof.

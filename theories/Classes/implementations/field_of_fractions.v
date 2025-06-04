@@ -522,7 +522,7 @@ split;split;red.
   red;simpl. apply commutativity.
 Qed.
 
-#[export] Instance lift_injective@{i} : IsInjective lift.
+#[export] Instance lift_injective@{} : IsInjective lift.
 Proof.
 red.
 apply (F_ind2@{UR1 i} (fun _ _ => _ -> _)).
