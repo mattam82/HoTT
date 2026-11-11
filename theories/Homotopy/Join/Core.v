@@ -20,10 +20,10 @@ Section Join.
     := Pushout@{max(i,j) i j max(i,j)} (@fst A B) (@snd A B).
 
   Definition joinl@{i j} {A : Type@{i}} {B : Type@{j}} : A -> Join@{i j} A B
-    := fun a => @pushl@{max(i,j) i j} (A*B) A B fst snd a.
+    := fun a => @pushl@{max(i,j) i j max(i,j)} (A*B) A B fst snd a.
 
   Definition joinr@{i j} {A : Type@{i}} {B : Type@{j}} : B -> Join A B
-    := fun b => @pushr@{max(i,j) i j} (A*B) A B fst snd b.
+    := fun b => @pushr@{max(i,j) i j max(i,j)} (A*B) A B fst snd b.
 
   Definition jglue {A B} a b : joinl a = joinr b
     := @pglue (A*B) A B fst snd (a , b).
@@ -869,7 +869,7 @@ Section JoinTrunc.
     unfold NullHomotopy in *; destruct h as [[c g] h].
     exists (c tt).
     snapply Join_ind.
-    - intros a; cbn beta. exact (ap10@{Set _ _} (h a)..1 tt).
+    - intros a; cbn beta. exact (ap10@{Set _} (h a)..1 tt).
     - intros b; cbn beta. exact (g b)^.
     - intros a b.
       transport_paths Fl.

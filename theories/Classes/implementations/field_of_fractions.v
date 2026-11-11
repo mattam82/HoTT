@@ -381,7 +381,7 @@ intros. apply path. apply Frac.dec_recip_respect;trivial.
 Defined.
 
 Definition classes_eq_related@{} : forall q r, ' q = ' r -> equiv q r
-  := related_quotient_paths@{UR UR UR Ularge} equiv.
+  := related_quotient_paths@{UR UR} equiv.
 
 Lemma class_neq@{} : forall q r, ~ (equiv q r) -> ' q <> ' r.
 Proof.
@@ -525,7 +525,7 @@ Qed.
 #[export] Instance lift_injective@{} : IsInjective lift.
 Proof.
 red.
-apply (F_ind2@{UR1 i} (fun _ _ => _ -> _)).
+apply (F_ind2@{UR1 _} (fun _ _ => _ -> _)).
 intros x y E.
 simpl in E.
 apply classes_eq_related in E. red in E;simpl in E.

@@ -564,7 +564,7 @@ intros e u v xi. split;simpl.
     apply join_ub_r.
 Qed.
 
-Definition map2_lipschitz@{i} := @map2_lipschitz'@{i i i i}.
+Definition map2_lipschitz@{i} := @map2_lipschitz'@{i i}.
 Arguments map2_lipschitz {_ _} Lf Lg {_ _} e x y xi.
 Existing Instance map2_lipschitz.
 
@@ -585,7 +585,7 @@ split;simpl.
   + apply meet_lb_r.
 Qed.
 
-Definition map2_continuous@{i} := @map2_continuous'@{i i i i}.
+Definition map2_continuous@{i} := @map2_continuous'@{i i}.
 Arguments map2_continuous {_ _ _ _} u e.
 Existing Instance map2_continuous.
 
