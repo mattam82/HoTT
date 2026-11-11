@@ -153,7 +153,7 @@ Section borrowed_from_nat.
 
   #[export] Instance nat_plus_cancel_l : forall z : N, LeftCancellation (+) z.
   Proof.
-  refine (from_nat_stmt@{i U}
+  refine (from_nat_stmt@{U}
     nat (fun s => forall z : s, LeftCancellation plus z) _).
   simpl. exact nat_plus_cancel_l@{U}.
   Qed.

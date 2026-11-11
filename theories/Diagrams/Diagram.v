@@ -12,8 +12,8 @@ Local Open Scope path_scope.
 
 (** A [Diagram] over a graph [G] associates a type to each point of the graph and a function to each arrow. *)
 
-Record Diagram (G : Graph) := {
-  obj : G -> Type;
+Record Diagram@{d v e} (G : Graph@{v e}) := {
+  obj : G -> Type@{d};
   arr {i j : G} : G i j -> obj i -> obj j
 }.
 

@@ -300,19 +300,19 @@ Context `{Funext} `{Univalence} (N : Type@{UN})
 
 (* Add Ring SR : (rings.stdlib_semiring_theory SR). *)
 Instance N_fullpartial : FullPartialOrder Ale Alt
-  := fullpseudo_fullpartial@{UN UN Ularge}.
+  := fullpseudo_fullpartial@{UN UN}.
 
-Definition Z@{} : Type@{UN} := Quotient PairT.equiv@{UN UNalt}.
+Definition Z@{} : Type@{UN} := Quotient PairT.equiv@{UN}.
 
 #[export] Instance Z_of_pair : Cast (PairT.T N) Z := class_of _.
 
-#[export] Instance Z_of_N : Cast N Z := Compose Z_of_pair (PairT.inject@{UN UNalt} _).
+#[export] Instance Z_of_N : Cast N Z := Compose Z_of_pair (PairT.inject@{UN} _).
 
 Definition Z_path {x y} : PairT.equiv x y -> Z_of_pair x = Z_of_pair y
   := qglue.
 
 Definition related_path {x y} : Z_of_pair x = Z_of_pair y -> PairT.equiv x y
-  := related_quotient_paths@{UN UN UN Ularge} PairT.equiv x y.
+  := related_quotient_paths@{UN UN} PairT.equiv x y.
 
 Definition Z_rect@{i} (P : Z -> Type@{i}) {sP : forall x, IsHSet (P x)}
   (dclass : forall x : PairT.T N, P (' x))
@@ -388,7 +388,7 @@ Defined.
 
 #[export] Instance Z_plus@{} : Plus Z.
 Proof.
-refine (Z_rec2 (fun x y => ' (PairT.pl@{UN UNalt} _ x y)) _).
+refine (Z_rec2 (fun x y => ' (PairT.pl@{UN} _ x y)) _).
 intros;apply Z_path;eapply PairT.pl_respects;trivial.
 Defined.
 
@@ -397,7 +397,7 @@ Definition Z_plus_compute q r : (' q) + (' r) = ' (PairT.pl _ q r)
 
 #[export] Instance Z_mult@{} : Mult Z.
 Proof.
-refine (Z_rec2 (fun x y => ' (PairT.ml@{UN UNalt} _ x y)) _).
+refine (Z_rec2 (fun x y => ' (PairT.ml@{UN} _ x y)) _).
 intros;apply Z_path;eapply PairT.ml_respects;trivial.
 Defined.
 
@@ -409,7 +409,7 @@ Definition Z_mult_compute q r : (' q) * (' r) = ' (PairT.ml _ q r)
 
 #[export] Instance Z_negate@{} : Negate Z.
 Proof.
-red. apply (Z_rec (fun x => ' (PairT.opp@{UN UNalt} _ x))).
+red. apply (Z_rec (fun x => ' (PairT.opp@{UN} _ x))).
 intros;apply Z_path;eapply PairT.opp_respects;trivial.
 Defined.
 
@@ -495,7 +495,7 @@ Defined.
 Proof. unfold Zle;exact _. Qed.
 
 Lemma Zle_def@{} : forall a b : PairT.T N,
-  @paths@{Uhuge} Type@{UN} (' a <= ' b) (PairT.Tle@{UN UNalt} a b).
+  @paths@{Uhuge} Type@{UN} (' a <= ' b) (PairT.Tle@{UN} a b).
 Proof. intros; exact idpath. Qed.
 
 Instance Z_partial_order@{} : PartialOrder Zle.
@@ -585,7 +585,7 @@ Proof. unfold Zlt;exact _. Qed.
 Lemma Zlt_def' : forall a b, (' a < ' b) = PairT.Tlt a b.
 Proof. reflexivity. Qed.
 
-Definition Zlt_def@{i} := Zlt_def'@{i}.
+Definition Zlt_def := Zlt_def'.
 
 Instance Zlt_strict@{} : StrictOrder Zlt.
 Proof.
@@ -663,7 +663,7 @@ Defined.
 Lemma Zapart_def' : forall a b, apart (' a) (' b) = PairT.Tapart a b.
 Proof. reflexivity. Qed.
 
-Definition Zapart_def@{i} := Zapart_def'@{i}.
+Definition Zapart_def := Zapart_def'.
 
 #[export] Instance ishprop_Zapart : is_mere_relation _ Zapart.
 Proof. unfold Zapart;exact _. Qed.
@@ -791,7 +791,7 @@ eapply Z_rec.
 exact (PairT.to_ring_respects N).
 Defined.
 
-Instance Z_to_ring_morphism@{} `{IsCRing B} : IsSemiRingPreserving (integers_to_ring Z B).
+Instance Z_to_ring_morphism@{} {B : Type@{UNalt}} `{IsCRing B} : IsSemiRingPreserving (integers_to_ring Z B).
 Proof.
 split;split;red.
 - change (@sg_op B _) with (@plus B _);
@@ -828,7 +828,7 @@ split;split;red.
   rewrite negate_0,plus_0_r;trivial.
 Qed.
 
-Lemma Z_to_ring_unique@{} `{IsCRing B} (h : Z -> B) `{!IsSemiRingPreserving h}
+Lemma Z_to_ring_unique@{} {B : Type@{UNalt}} `{IsCRing B} (h : Z -> B) `{!IsSemiRingPreserving h}
   : forall x : Z, integers_to_ring Z B x = h x.
 Proof.
 pose proof Z_ring.
@@ -970,7 +970,7 @@ red. apply (Z_rect _ Z_abs_def).
 exact Z_abs_respects'.
 Qed.
 
-#[export] Instance Z_abs@{} : IntAbs@{UN UN UN UN UN UN} Z N
+#[export] Instance Z_abs@{} : IntAbs@{UN UN UN UN UN} Z N
   := Z_abs'.
 
 Abbreviation n_to_z := (naturals_to_semiring N Z).

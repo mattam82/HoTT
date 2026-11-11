@@ -654,7 +654,7 @@ Section for_another_semiring.
   Qed.
 End for_another_semiring.
 
-#[export] Instance nat_naturals : Naturals@{N N N N N N N i} nat.
+#[export] Instance nat_naturals : Naturals@{N N i} nat.
 Proof.
 split; try exact _.
 intros;apply toR_unique, _.

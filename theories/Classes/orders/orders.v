@@ -365,8 +365,8 @@ Section full_pseudo_order.
     apply le_iff_not_lt_flip. trivial.
   Qed.
 
-  #[export] Instance fullpseudo_fullpartial@{i} : FullPartialOrder Ale Alt
-    := fullpseudo_fullpartial'@{i i}.
+  #[export] Instance fullpseudo_fullpartial : FullPartialOrder Ale Alt
+    := fullpseudo_fullpartial'.
 
   #[export] Instance le_stable : forall x y, Stable (x ≤ y).
   Proof.

@@ -89,7 +89,7 @@ Section ColimitInd.
     (P : Colimit@{v e d u} D -> Type@{p})
     (q : forall i x, P (colim i x))
     (pp_q : forall (i j : G) (g : G i j) (x : D i),
-      colimp i j g x # q j (D _f g x) = q i x).
+      colimp@{v e d u} i j g x # q j (D _f g x) = q i x).
 
   Definition Colimit_ind@{|} : forall w, P w.
   Proof.
