@@ -665,31 +665,9 @@ Definition equiv_istrunc_unfold (n : trunc_index) (A : Type)
   := Build_Equiv _ _ _  (isequiv_istrunc_unfold n A).
 
 (** A version of [istrunc_unfold] for successors. *)
-Definition istrunc_paths (A : Type) n `{H : IsTrunc n.+1 A} (x y : A)
+Instance istrunc_paths (A : Type) n `{H : IsTrunc n.+1 A} (x y : A)
   : IsTrunc n (x = y)
   := istrunc_unfold n.+1 A H x y.
-
-From Ltac2 Require Import Ltac2.
-
-Ltac2 apply_istrunc_paths () := 
-  let goal := Control.goal () in
-  let (f, args) := Constr.decompose_app goal in
-  let ty := Array.get args 0 in
-  if Constr.is_evar ty then Control.backtrack_tactic_failure "does not apply on evars" else
-  match Constr.Unsafe.kind f with
-  | Constr.Unsafe.Ind _IsTrunc i => 
-    let lemma := 
-      match Constr.Unsafe.kind constr:(@istrunc_paths) with 
-      | Constr.Unsafe.Constant gr _ => gr 
-      | _ => Control.throw_invalid_argument "istrunc_paths is not a constant"
-      end 
-    in
-    let lemma := Constr.Unsafe.make (Constr.Unsafe.Constant lemma i) in
-    eapply ($lemma _ _ _ _ _)
-  | _ => Control.backtrack_tactic_failure "not match istrunc"
-  end.
-
-Hint Extern 0 (IsTrunc _ _) => Control.enter apply_istrunc_paths : typeclass_instances.
 
 Abbreviation Contr A := (IsTrunc minus_two A).
 Abbreviation IsHProp A := (IsTrunc minus_two.+1 A).
