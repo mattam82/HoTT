@@ -38,7 +38,7 @@ Defined.
 Definition nat_to_Z1 : nat -> Z1
   := fun n => grp_pow Z1_gen n.
 
-Definition Z1_mul_nat `{Funext} (n : nat) : ab_Z1 $-> ab_Z1
+Definition Z1_mul_nat@{u} `{Funext} (n : nat) : ab_Z1@{u} $-> ab_Z1@{u}
   := Z1_rec (nat_to_Z1 n).
 
 Lemma Z1_mul_nat_beta {A : AbGroup} (a : A) (n : nat)
