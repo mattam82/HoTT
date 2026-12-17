@@ -137,7 +137,7 @@ Section slice_category_projection_functor.
 
   Local Abbreviation Cat := (@sub_pre_cat@{p p' pt p p'} _ P HF).
   (** The terminal category, in [Set] *)
-  Local Abbreviation one := (NatCategory.Core.nat_category@{Set} (Overture.S Overture.O)).
+  Local Abbreviation one := (NatCategory.Core.nat_category (Overture.S Overture.O) : PreCategory@{Set Set}).
 
   Variables (C : PreCategory@{c c'}) (D : PreCategory@{d d'}).
 
